@@ -1,72 +1,90 @@
 # Cardiovascular Disease Prediction
 
-Educational machine-learning project for exploratory data analysis, preprocessing, and comparison of classification models on a cardiovascular dataset.
+An educational machine-learning project that explores a cardiovascular disease dataset, cleans invalid records, visualizes feature patterns, and compares five baseline classifiers.
 
-> **Disclaimer:** This is a learning/portfolio project, not a medical diagnostic tool. Do not use predictions for healthcare decisions.
+> **Disclaimer:** This is an educational portfolio project, not a medical diagnostic tool. It has not been clinically validated. Do not use predictions for healthcare decisions.
 
 ## Project structure
 
 ```text
 cardiovascular-disease-prediction/
-├── data/
-│   └── raw/                         # Put cardio_train.csv here (dataset not included)
-├── notebooks/
-│   └── cardiovascular_disease_prediction.ipynb
+├── cardiovascular_disease_prediction.ipynb
 ├── src/
 │   ├── __init__.py
 │   ├── data_preprocessing.py
 │   └── train_model.py
-├── .gitignore
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-The `models/` and `reports/` folders are created automatically when training runs successfully. They are intentionally absent from a fresh clone because model binaries and result files are generated outputs, not source files.
+The notebook is currently in the repository root. Generated `models/` and `reports/` folders are created after training; they are not expected to exist in a fresh clone.
 
-## Dataset setup
+## Dataset
 
-Place your semicolon-separated `cardio_train.csv` at `data/raw/cardio_train.csv`. The dataset should contain the target column `cardio` and fields such as `age`, `gender`, `height`, `weight`, `ap_hi`, `ap_lo`, `cholesterol`, `gluc`, `smoke`, `alco`, and `active`.
+Use the cardiovascular disease dataset from a legitimate source and check its terms before redistribution. The CSV is not included in this repository.
 
-The dataset is not included in this repository. Use a legitimate source and check its license before redistributing it.
+The source file should be semicolon-separated and contain `cardio` as the binary target, with columns such as `age`, `gender`, `height`, `weight`, `ap_hi`, `ap_lo`, `cholesterol`, `gluc`, `smoke`, `alco`, and `active`.
 
-## Setup and run
+- **Google Colab:** Upload the file as `cardio.csv` or `cardio_train.csv`. The notebook searches common Colab and local paths.
+- **Local run:** Place it at `data/raw/cardio_train.csv`.
 
-Create a virtual environment:
+## Workflow
 
-```bash
-python -m venv .venv
-```
+1. Inspect the dataset, missing values, and exact duplicate rows.
+2. Remove exact duplicates, convert age from days to years, and apply documented project-specific measurement filters.
+3. Explore target balance, numerical and categorical distributions, and feature correlations.
+4. Split data into training and held-out test sets.
+5. Use a validation subset of the training data to select a baseline model.
+6. Compare Logistic Regression, KNN, Decision Tree, Random Forest, and Linear SVM on the held-out test set.
+7. Report accuracy, precision, recall, F1-score, ROC-AUC, classification report, and confusion matrix.
+8. Save the selected fitted model and metric CSV files.
+
+## Run locally
+
+Create and activate a virtual environment.
 
 Windows PowerShell:
+
 ```powershell
-.venv\Scripts\Activate.ps1
+python -m venv .venv
+.venv\\Scripts\\Activate.ps1
 ```
 
 macOS/Linux:
+
 ```bash
+python -m venv .venv
 source .venv/bin/activate
 ```
 
-Install requirements and train:
+Install dependencies and train:
 
 ```bash
 pip install -r requirements.txt
 python -m src.train_model --data data/raw/cardio_train.csv
 ```
 
-Or open `notebooks/cardiovascular_disease_prediction.ipynb` in Jupyter.
+Or open `cardiovascular_disease_prediction.ipynb` in Jupyter or Google Colab and run all cells from top to bottom.
 
-## What it does
+## Generated outputs
 
-- Exploratory data analysis and visualizations
-- Correlation matrix
-- Basic data validation and cleaning
-- Stratified train/test split
-- Logistic Regression, KNN, Decision Tree, Random Forest, and Linear SVM comparison
-- Accuracy, precision, recall, F1-score, ROC-AUC, and confusion-matrix evaluation in the notebook
+After a successful training run:
 
-After training, generated outputs include:
-- `models/cardiovascular_disease_model.joblib`
-- `reports/model_comparison_results.csv`
+- `models/cardiovascular_disease_model.joblib` — selected model pipeline and feature order.
+- `reports/model_comparison_results.csv` — held-out test metrics for each classifier.
+- `reports/validation_model_selection.csv` — validation accuracy used to select the model.
 
-Performance depends on the dataset and preprocessing; use actual run results rather than hard-coded estimates. Correlation does not establish causation, and this project has no external or clinical validation.
+## Results
+
+The notebook calculates metrics at runtime. No fixed performance figures are stated here because the exact values depend on the dataset version, cleaning filters, and run. Add a results table after a fresh successful run and report metrics from the generated CSV.
+
+## Limitations
+
+- The comparison uses a single train/validation/test split rather than repeated cross-validation.
+- The filtering thresholds are project-specific data-quality rules, not universal clinical cut-offs.
+- Correlation and feature patterns do not establish causation.
+- The dataset may contain sampling and measurement limitations.
+- There has been no independent external validation or clinical evaluation.
+
+This project is for learning and portfolio demonstration only.
