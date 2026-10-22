@@ -1,102 +1,53 @@
 # Cardiovascular Disease Prediction
 
-An educational machine-learning project that explores a cardiovascular disease dataset, cleans invalid records, visualizes feature patterns, and compares five baseline classifiers.
+An educational machine-learning project exploring a cardiovascular dataset, cleaning records, visualizing patterns, and comparing five baseline classifiers.
 
-> **Disclaimer:** This is an educational portfolio project, not a medical diagnostic tool. It has not been clinically validated. Do not use predictions for healthcare decisions.
+> **Medical disclaimer:** This is for educational purposes only, not a clinical diagnostic tool. Do not use predictions for healthcare decisions.
 
-## Project structure
+## Dataset and preprocessing
+- Input: 70,000 rows and 13 columns in a semicolon-separated CSV.
+- Removed the record identifier, converted age from days to years, and applied plausibility filters to height, weight, and blood pressure.
+- Rows after cleaning: **68,594**; rows removed: **1,406**.
+- Target: `cardio` (0 = no recorded CVD, 1 = recorded CVD).
+- The dataset is not bundled; check its source and redistribution terms.
 
-```text
-cardiovascular-disease-prediction/
-├── cardiovascular_disease_prediction.ipynb
-├── src/
-│   ├── __init__.py
-│   ├── data_preprocessing.py
-│   └── train_model.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+## Models and methodology
+Compared Linear SVM, KNN, Decision Tree, Logistic Regression, and Random Forest. Used a stratified 80/20 train/test split and stratified 5-fold cross-validation on the training split. The final test split was held out. Scaling is performed inside pipelines where required.
 
-The notebook is currently in the repository root. Generated `models/` and `reports/` folders are created after training; they are not expected to exist in a fresh clone.
+## Cross-validation results (training split)
 
-## Dataset
-
-Use the cardiovascular disease dataset from a legitimate source and check its terms before redistribution. The CSV is not included in this repository.
-
-The source file should be semicolon-separated and contain `cardio` as the binary target, with columns such as `age`, `gender`, `height`, `weight`, `ap_hi`, `ap_lo`, `cholesterol`, `gluc`, `smoke`, `alco`, and `active`.
-
-- **Google Colab:** Upload the file as `cardio.csv` or `cardio_train.csv`. The notebook searches common Colab and local paths.
-- **Local run:** Place it at `data/raw/cardio_train.csv`.
-
-## Workflow
-
-1. Inspect the dataset, missing values, and exact duplicate rows.
-2. Remove exact duplicates, convert age from days to years, and apply documented project-specific measurement filters.
-3. Explore target balance, numerical and categorical distributions, and feature correlations.
-4. Split data into training and held-out test sets.
-5. Use a validation subset of the training data to select a baseline model.
-6. Compare Logistic Regression, KNN, Decision Tree, Random Forest, and Linear SVM on the held-out test set.
-7. Report accuracy, precision, recall, F1-score, ROC-AUC, classification report, and confusion matrix.
-8. Save the selected fitted model and metric CSV files.
-
-## Run locally
-
-Create and activate a virtual environment.
-
-Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.venv\\Scripts\\Activate.ps1
-```
-
-macOS/Linux:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-Install dependencies and train:
-
-```bash
-pip install -r requirements.txt
-python -m src.train_model --data data/raw/cardio_train.csv
-```
-
-Or open `cardiovascular_disease_prediction.ipynb` in Jupyter or Google Colab and run all cells from top to bottom.
-
-## Generated outputs
-
-After a successful training run:
-
-- `models/cardiovascular_disease_model.joblib` — selected model pipeline and feature order.
-- `reports/model_comparison_results.csv` — held-out test metrics for each classifier.
-- `reports/validation_model_selection.csv` — validation accuracy used to select the model.
-
-## Results
-
-A previous Colab export recorded the following **5-fold cross-validation scores on the training partition**. The source export is available in the project conversation; the rounded values are also saved in [reports/cross_validation_results.csv](reports/cross_validation_results.csv).
-
-| Model | CV accuracy | CV precision | CV recall | CV F1 | CV ROC-AUC |
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.7278 | 0.7538 | 0.6679 | 0.7083 | 0.7924 |
-| Random Forest | 0.7275 | 0.7383 | 0.6960 | 0.7165 | 0.7904 |
-| Linear SVM | 0.7270 | 0.7574 | 0.6593 | 0.7050 | 0.7922 |
-| KNN | 0.6946 | 0.6952 | 0.6817 | 0.6884 | 0.7432 |
-| Decision Tree | 0.6552 | 0.6569 | 0.6343 | 0.6454 | 0.7117 |
+| Logistic Regression | 0.7270 | 0.7524 | 0.6681 | 0.7077 | 0.7909 |
+| SVM (LinearSVC) | 0.7257 | 0.7552 | 0.6594 | 0.7040 | 0.7908 |
+| Random Forest | 0.7256 | 0.7355 | 0.6956 | 0.7150 | 0.7886 |
+| KNN | 0.6919 | 0.6945 | 0.6739 | 0.6840 | 0.7418 |
+| Decision Tree | 0.6581 | 0.6595 | 0.6388 | 0.6490 | 0.7103 |
 
-In that recorded run, Logistic Regression had the highest mean CV accuracy and ROC-AUC; Random Forest had the highest mean CV recall and F1. The differences are small, so there is no single universally best model.
+## Final held-out test results
 
-**Reproducibility note:** These are archived baseline scores from a prior Colab run using 5-fold cross-validation. The current notebook was subsequently revised to use a separate validation split for model selection, so rerun all notebook cells to generate fresh results that match the current code before presenting these values as the latest run. Do not treat these scores as clinical evidence.
+Logistic Regression was selected based on mean cross-validation accuracy, then evaluated on the held-out test set.
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.7298 |
+| Precision | 0.7537 |
+| Recall | 0.6743 |
+| F1-score | 0.7118 |
+| ROC-AUC | 0.7921 |
+
+The final test set contains 13,719 records. Detailed metrics are saved in [reports/final_test_metrics.csv](reports/final_test_metrics.csv) and the classification report is in [reports/classification_report.txt](reports/classification_report.txt). Cross-validation metrics are in [reports/cross_validation_results.csv](reports/cross_validation_results.csv).
+
+## Run in Google Colab
+1. Open `cardiovascular_disease_prediction.ipynb`.
+2. Upload the semicolon-separated `cardio.csv` when prompted.
+3. Choose **Runtime → Run all**.
+4. Download the generated model and reports from the Colab file pane, or save them to Google Drive.
+
+The notebook creates a model artifact and model-comparison CSV after successful training. The downloadable project bundle also contains a locally trained model artifact and plots.
 
 ## Limitations
-
-- The comparison uses a single train/validation/test split rather than repeated cross-validation.
-- The filtering thresholds are project-specific data-quality rules, not universal clinical cut-offs.
-- Correlation and feature patterns do not establish causation.
-- The dataset may contain sampling and measurement limitations.
-- There has been no independent external validation or clinical evaluation.
-
-This project is for learning and portfolio demonstration only.
+- Baseline models and a single held-out split; no hyperparameter search or external validation.
+- Dataset biases and measurement quality may affect performance.
+- The filtering rules are project-specific data-cleaning rules, not clinical thresholds.
+- These scores do not establish clinical utility.
