@@ -1,0 +1,10 @@
+Metric,Value
+Selected model,Logistic Regression
+Accuracy,0.7297908011
+Precision,0.7536637576
+Recall,0.6742781379
+F1-score,0.7117642485
+ROC-AUC,0.7920694323
+Test rows,13719
+Cleaned dataset rows,68594
+Rows removed by cleaning,1406
