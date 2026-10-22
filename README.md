@@ -1,21 +1,17 @@
 # Cardiovascular Disease Prediction
 
-An educational machine-learning project for exploratory data analysis, feature correlation, and comparison of classifiers on a cardiovascular dataset.
+Educational machine-learning project for exploratory data analysis, preprocessing, and comparison of classification models on a cardiovascular dataset.
 
-> **Disclaimer:** This is a student learning project, not a medical diagnostic tool. Never use its predictions for healthcare decisions.
+> **Disclaimer:** This is a learning/portfolio project, not a medical diagnostic tool. Do not use predictions for healthcare decisions.
 
-## Repository structure
+## Project structure
 
 ```text
 cardiovascular-disease-prediction/
 ├── data/
-│   ├── raw/                 # Put cardio_train.csv here (not committed)
-│   └── processed/           # Generated cleaned data
-├── models/                  # Saved trained model artifacts
+│   └── raw/                         # Put cardio_train.csv here (dataset not included)
 ├── notebooks/
 │   └── cardiovascular_disease_prediction.ipynb
-├── reports/
-│   └── figures/             # Optional exported charts
 ├── src/
 │   ├── __init__.py
 │   ├── data_preprocessing.py
@@ -25,46 +21,52 @@ cardiovascular-disease-prediction/
 └── README.md
 ```
 
-## Project features
-- EDA and visualizations
-- Correlation matrix
-- Data cleaning and age conversion
-- Stratified train/test split
-- Comparison of Logistic Regression, KNN, Decision Tree, Random Forest, and Linear SVM
-- Accuracy, precision, recall, F1-score, ROC-AUC, ROC curves, and confusion matrix
+The `models/` and `reports/` folders are created automatically when training runs successfully. They are intentionally absent from a fresh clone because model binaries and result files are generated outputs, not source files.
 
 ## Dataset setup
-The project expects a semicolon-separated CSV named `cardio_train.csv`, with a target column named `cardio`. The common dataset format stores age in days and may include an `id` column.
 
-1. Obtain the dataset from your course or another legitimate source.
-2. Place it at `data/raw/cardio_train.csv`.
-3. The dataset is intentionally not included in this repository. Do not commit private or licensed data without permission.
-4. When running the notebook, set `DATA_PATH` to `../data/raw/cardio_train.csv` if the notebook's working directory is `notebooks/`.
+Place your semicolon-separated `cardio_train.csv` at `data/raw/cardio_train.csv`. The dataset should contain the target column `cardio` and fields such as `age`, `gender`, `height`, `weight`, `ap_hi`, `ap_lo`, `cholesterol`, `gluc`, `smoke`, `alco`, and `active`.
 
-## Run locally
+The dataset is not included in this repository. Use a legitimate source and check its license before redistributing it.
+
+## Setup and run
+
+Create a virtual environment:
+
 ```bash
 python -m venv .venv
+```
 
-# Windows PowerShell
+Windows PowerShell:
+```powershell
 .venv\Scripts\Activate.ps1
+```
 
-# macOS/Linux
+macOS/Linux:
+```bash
 source .venv/bin/activate
+```
 
+Install requirements and train:
+
+```bash
 pip install -r requirements.txt
 python -m src.train_model --data data/raw/cardio_train.csv
 ```
 
-To open the notebook:
-```bash
-jupyter notebook notebooks/cardiovascular_disease_prediction.ipynb
-```
+Or open `notebooks/cardiovascular_disease_prediction.ipynb` in Jupyter.
 
-Expected columns: `age`, `gender`, `height`, `weight`, `ap_hi`, `ap_lo`, `cholesterol`, `gluc`, `smoke`, `alco`, `active`, `cardio`.
+## What it does
 
-## Outputs
+- Exploratory data analysis and visualizations
+- Correlation matrix
+- Basic data validation and cleaning
+- Stratified train/test split
+- Logistic Regression, KNN, Decision Tree, Random Forest, and Linear SVM comparison
+- Accuracy, precision, recall, F1-score, ROC-AUC, and confusion-matrix evaluation in the notebook
+
+After training, generated outputs include:
 - `models/cardiovascular_disease_model.joblib`
 - `reports/model_comparison_results.csv`
 
-## Limitations
-A single train/test split can vary; cross-validation and external validation are recommended. Correlation does not imply causation, and the dataset's representativeness, label quality, and clinical validity are not established. This project is for education and portfolio demonstration only.
+Performance depends on the dataset and preprocessing; use actual run results rather than hard-coded estimates. Correlation does not establish causation, and this project has no external or clinical validation.
