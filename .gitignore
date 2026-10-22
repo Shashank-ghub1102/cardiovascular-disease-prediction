@@ -1,22 +1,22 @@
+# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
 .venv/
 venv/
 .env
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Dataset and generated outputs
+data/raw/*
+!data/raw/.gitkeep
+models/
+reports/
+*.joblib
+
+# OS/editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-models/*
-!models/.gitkeep
-reports/*
-!reports/.gitkeep
-reports/figures/*
-!reports/figures/.gitkeep
