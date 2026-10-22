@@ -7,6 +7,7 @@ EXPECTED_COLUMNS = {
     "cholesterol", "gluc", "smoke", "alco", "active", "cardio"
 }
 
+
 def load_data(path: str | Path) -> pd.DataFrame:
     """Load the semicolon-separated dataset and validate required columns."""
     df = pd.read_csv(path, sep=";")
@@ -15,12 +16,16 @@ def load_data(path: str | Path) -> pd.DataFrame:
         raise ValueError(f"Dataset is missing required columns: {sorted(missing)}")
     return df
 
+
 def clean_data(df: pd.DataFrame) -> pd.DataFrame:
-    """Apply transparent, simple validity filters and create age_years."""
-    data = df.copy()
+    """Drop exact duplicates, validate required values, and create age_years."""
+    data = df.drop_duplicates().copy()
     data["age_years"] = data["age"] / 365.25
     data = data.drop(columns=[c for c in ["id", "age"] if c in data.columns])
-    data = data.dropna(subset=["height", "weight", "ap_hi", "ap_lo", "cardio"])
+    data = data.dropna(subset=[
+        "height", "weight", "ap_hi", "ap_lo", "cardio", "age_years",
+        "gender", "cholesterol", "gluc", "smoke", "alco", "active"
+    ])
     valid = (
         data["height"].between(120, 220)
         & data["weight"].between(30, 200)
