@@ -77,7 +77,19 @@ After a successful training run:
 
 ## Results
 
-The notebook calculates metrics at runtime. No fixed performance figures are stated here because the exact values depend on the dataset version, cleaning filters, and run. Add a results table after a fresh successful run and report metrics from the generated CSV.
+A previous Colab export recorded the following **5-fold cross-validation scores on the training partition**. The source export is available in the project conversation; the rounded values are also saved in [reports/cross_validation_results.csv](reports/cross_validation_results.csv).
+
+| Model | CV accuracy | CV precision | CV recall | CV F1 | CV ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.7278 | 0.7538 | 0.6679 | 0.7083 | 0.7924 |
+| Random Forest | 0.7275 | 0.7383 | 0.6960 | 0.7165 | 0.7904 |
+| Linear SVM | 0.7270 | 0.7574 | 0.6593 | 0.7050 | 0.7922 |
+| KNN | 0.6946 | 0.6952 | 0.6817 | 0.6884 | 0.7432 |
+| Decision Tree | 0.6552 | 0.6569 | 0.6343 | 0.6454 | 0.7117 |
+
+In that recorded run, Logistic Regression had the highest mean CV accuracy and ROC-AUC; Random Forest had the highest mean CV recall and F1. The differences are small, so there is no single universally best model.
+
+**Reproducibility note:** These are archived baseline scores from a prior Colab run using 5-fold cross-validation. The current notebook was subsequently revised to use a separate validation split for model selection, so rerun all notebook cells to generate fresh results that match the current code before presenting these values as the latest run. Do not treat these scores as clinical evidence.
 
 ## Limitations
 
