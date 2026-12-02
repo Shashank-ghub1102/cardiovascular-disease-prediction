@@ -95,7 +95,7 @@ python -m pip install -r requirements.txt
 jupyter notebook cardiovascular_disease_prediction.ipynb
 ```
 
-Place the semicolon-separated dataset at `data/raw/cardio_train.csv`, or upload it when running in Google Colab. Run the notebook cells in order.
+Place the semicolon-separated dataset at `data/raw/cardio_train.csv`, or upload it when running in Google Colab. Run the notebook cells in order. For the standalone training script, install dependencies and execute `python -m src.train_model --data data/raw/cardio_train.csv` from the repository root.
 
 ## Outputs
 
