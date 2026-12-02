@@ -8,12 +8,15 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Dataset and generated outputs
+# Local raw data (obtain separately; check source licence)
 data/raw/*
+!data/raw/.gitkeep
+
+# Generated model binaries
 models/
-reports/
 *.joblib
 
+# Keep generated, lightweight evaluation reports versioned.
 # OS/editor
 .DS_Store
 Thumbs.db
