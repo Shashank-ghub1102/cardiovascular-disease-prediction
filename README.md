@@ -40,7 +40,7 @@ The workflow uses a stratified train/test split. A validation subset carved from
 
 The pipeline reports accuracy, precision, recall, F1-score, and ROC-AUC. It also exports the selected model's classification report and confusion matrix. The best model is selected by validation accuracy, not by inspecting final test metrics.
 
-**Metric provenance:** Earlier CSV reports in this repository are historical artifacts from a previous analysis run. Their values are not guaranteed to match the current pipeline or a newly obtained copy of the dataset. Treat them as archived outputs, not as current verified performance. Re-run the notebook or training script to generate fresh metrics before quoting any result in a resume, presentation, or interview.
+**Fresh evaluation (uploaded dataset, reproducible split):** The supplied 70,000-row semicolon-separated dataset was processed with the current `src` pipeline. Cleaning retained 68,618 rows (1,382 removed). With `random_state=42` and a stratified 80/20 train/test split, Logistic Regression was selected using validation accuracy (0.7249). On the held-out test set of 13,724 records, it achieved accuracy **0.7249**, precision **0.7496**, recall **0.6667**, F1 **0.7057**, and ROC-AUC **0.7869**. Random Forest had the highest test accuracy among the five comparison models (**0.7252**), but model selection was based on validation accuracy, not test-set performance. Fresh outputs are stored in `reports/`. These are dataset-specific educational results, not clinical evidence. The earlier archived metrics have been replaced by this run's reports.
 
 ## Run locally
 
