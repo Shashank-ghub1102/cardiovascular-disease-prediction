@@ -1,0 +1,2 @@
+selected_model,accuracy,precision,recall,f1,roc_auc,test_records,random_state
+Logistic Regression,0.7249344214514719,0.7495859556144419,0.6666666666666666,0.7056989163483277,0.786865304290636,13724,42
