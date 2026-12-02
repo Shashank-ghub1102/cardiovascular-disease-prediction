@@ -22,15 +22,13 @@ The dataset is not bundled in this repository. Obtain it from the original datas
 
 ## Data cleaning
 
-The notebook removes exact duplicate records and applies project-specific filters to height, weight, systolic pressure, and diastolic pressure. It also requires systolic pressure to be greater than or equal to diastolic pressure and drops remaining missing values.
+The project removes exact duplicate rows, converts age from days to years, and applies explicit plausibility filters to height, weight, systolic pressure, and diastolic pressure. It requires systolic pressure to be greater than or equal to diastolic pressure and removes rows with missing required values.
 
-These thresholds are explicit project cleaning rules, not universal clinical thresholds. The notebook prints the number of records removed so the impact can be reported transparently.
-
-The checked analysis retained **68,594 records** from 70,000 source rows after the project cleaning rules, removing **1,406 records**.
+These are project-specific data-quality filters, not universal clinical thresholds. The pipeline prints the number of records loaded, retained, and removed on each run. Do not quote a fixed cleaned-row count unless it was generated from the exact dataset version being discussed.
 
 ## Models and evaluation
 
-Five classifiers are compared:
+Five baseline classifiers are compared:
 
 - Logistic Regression
 - Linear Support Vector Machine (LinearSVC)
@@ -38,38 +36,11 @@ Five classifiers are compared:
 - Decision Tree
 - Random Forest
 
-A stratified 80/20 train/test split is created. Model selection is performed using a separate validation subset carved from the training split. The final test split is kept out of model selection. Scaling is performed inside pipelines for the models that require it.
+The workflow uses a stratified train/test split. A validation subset carved from the training data selects the model; the held-out test split is reserved for final reporting. Standardisation is placed inside pipelines for models that require it, preventing the scaler from learning from validation or test records.
 
-### Cross-validation metrics from the saved report
+The pipeline reports accuracy, precision, recall, F1-score, and ROC-AUC. It also exports the selected model's classification report and confusion matrix. The best model is selected by validation accuracy, not by inspecting final test metrics.
 
-The repository's saved cross-validation report contains the following metrics:
-
-| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.7270 | 0.7524 | 0.6681 | 0.7077 | 0.7909 |
-| Linear SVM | 0.7257 | 0.7552 | 0.6594 | 0.7040 | 0.7908 |
-| Random Forest | 0.7256 | 0.7355 | 0.6956 | 0.7150 | 0.7886 |
-| KNN | 0.6919 | 0.6945 | 0.6739 | 0.6840 | 0.7418 |
-| Decision Tree | 0.6581 | 0.6595 | 0.6388 | 0.6490 | 0.7103 |
-
-### Saved held-out test metrics
-
-The checked report records Logistic Regression as the selected model and the following test metrics on **13,719 held-out records**:
-
-| Metric | Value |
-|---|---:|
-| Accuracy | 0.7298 |
-| Precision | 0.7537 |
-| Recall | 0.6743 |
-| F1-score | 0.7118 |
-| ROC-AUC | 0.7921 |
-
-**Reproducibility note:** The saved cross-validation and final-test reports are existing project artifacts. The current notebook code in the repository uses a validation split for selection and then evaluates all candidates on the held-out test set. Run the notebook from start to finish to regenerate a fresh set of outputs; results may differ if the dataset or code changes.
-
-Detailed reports:
-- [Cross-validation results](reports/cross_validation_results.csv)
-- [Final test metrics](reports/final_test_metrics.csv)
-- [Classification report](reports/classification_report.txt)
+**Metric provenance:** Earlier CSV reports in this repository are historical artifacts from a previous analysis run. Their values are not guaranteed to match the current pipeline or a newly obtained copy of the dataset. Treat them as archived outputs, not as current verified performance. Re-run the notebook or training script to generate fresh metrics before quoting any result in a resume, presentation, or interview.
 
 ## Run locally
 
