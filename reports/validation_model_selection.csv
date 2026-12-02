@@ -1,0 +1,6 @@
+model,validation_accuracy
+Logistic Regression,0.7249294106931414
+Linear SVM,0.723381000091083
+Random Forest,0.7211950086528828
+KNN,0.6881318881501047
+Decision Tree,0.6605337462428272
