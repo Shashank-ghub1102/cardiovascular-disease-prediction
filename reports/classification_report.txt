@@ -1,14 +1,16 @@
-Classification report — Logistic Regression
-Dataset after cleaning: 68,594 rows
-Held-out test set: 13,719 rows
+Fresh run using uploaded cardio_train.csv
+Rows loaded: 70,000
+Rows after cleaning: 68,618
+Rows removed: 1,382
+Train records: 54,894
+Held-out test records: 13,724
+Model selected on validation accuracy: Logistic Regression
 
-              precision    recall  f1-score   support
+                 precision    recall  f1-score   support
 
-      No CVD       0.71      0.79      0.75      6859
-         CVD       0.75      0.67      0.71      6860
+No recorded CVD       0.71      0.78      0.74      6935
+Recorded CVD          0.75      0.67      0.71      6789
 
-    accuracy                           0.73     13719
-   macro avg       0.73      0.73      0.73     13719
-weighted avg       0.73      0.73      0.73     13719
-
-Educational baseline only. Not a clinical diagnostic tool.
+       accuracy                           0.72     13724
+      macro avg       0.73      0.72      0.72     13724
+   weighted avg       0.73      0.72      0.72     13724
