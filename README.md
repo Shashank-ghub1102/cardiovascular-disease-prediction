@@ -1,32 +1,60 @@
 # Cardiovascular Disease Prediction
 
-An educational machine-learning project exploring a cardiovascular dataset, cleaning records, visualizing patterns, and comparing five baseline classifiers.
+An educational binary-classification project that explores a public cardiovascular dataset, performs data cleaning and exploratory data analysis, compares five baseline classifiers, and evaluates a selected model on held-out data.
 
-> **Medical disclaimer:** This is for educational purposes only, not a clinical diagnostic tool. Do not use predictions for healthcare decisions.
+> **Medical disclaimer:** This is an educational machine-learning exercise, not a medical diagnostic tool. Its predictions and metrics must not be used for healthcare decisions.
 
-## Dataset and preprocessing
-- Input: 70,000 rows and 13 columns in a semicolon-separated CSV.
-- Removed the record identifier, converted age from days to years, and applied plausibility filters to height, weight, and blood pressure.
-- Rows after cleaning: **68,594**; rows removed: **1,406**.
-- Target: `cardio` (0 = no recorded CVD, 1 = recorded CVD).
-- The dataset is not bundled; check its source and redistribution terms.
+## Project workflow
 
-## Models and methodology
-Compared Linear SVM, KNN, Decision Tree, Logistic Regression, and Random Forest. Used a stratified 80/20 train/test split and stratified 5-fold cross-validation on the training split. The final test split was held out. Scaling is performed inside pipelines where required.
+1. Load and inspect the semicolon-separated dataset.
+2. Remove duplicate records, convert age from days to years, and apply documented plausibility filters.
+3. Explore target balance, numerical distributions, categorical variables, and feature correlations.
+4. Split the data with stratification into training and held-out test sets.
+5. Compare Logistic Regression, Linear SVM, K-Nearest Neighbours, Decision Tree, and Random Forest.
+6. Select a model using a validation subset of the training data.
+7. Evaluate the model comparison on the untouched test set and save reports and a fitted pipeline.
 
-## Cross-validation results (training split)
+## Dataset
+
+The notebook expects a CSV file named `cardio.csv` or `cardio_train.csv`, separated by semicolons (`;`). The target is `cardio` (0 = no recorded CVD, 1 = recorded CVD). The source `age` field is stored in days and converted to years. The identifier field `id` is excluded from modelling.
+
+The dataset is not bundled in this repository. Obtain it from the original dataset source and confirm its licence/redistribution terms before sharing a copy. Place it at `data/raw/cardio_train.csv` or upload it to the Colab session.
+
+## Data cleaning
+
+The notebook removes exact duplicate records and applies project-specific filters to height, weight, systolic pressure, and diastolic pressure. It also requires systolic pressure to be greater than or equal to diastolic pressure and drops remaining missing values.
+
+These thresholds are explicit project cleaning rules, not universal clinical thresholds. The notebook prints the number of records removed so the impact can be reported transparently.
+
+The checked analysis retained **68,594 records** from 70,000 source rows after the project cleaning rules, removing **1,406 records**.
+
+## Models and evaluation
+
+Five classifiers are compared:
+
+- Logistic Regression
+- Linear Support Vector Machine (LinearSVC)
+- K-Nearest Neighbours
+- Decision Tree
+- Random Forest
+
+A stratified 80/20 train/test split is created. Model selection is performed using a separate validation subset carved from the training split. The final test split is kept out of model selection. Scaling is performed inside pipelines for the models that require it.
+
+### Cross-validation metrics from the saved report
+
+The repository's saved cross-validation report contains the following metrics:
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
 | Logistic Regression | 0.7270 | 0.7524 | 0.6681 | 0.7077 | 0.7909 |
-| SVM (LinearSVC) | 0.7257 | 0.7552 | 0.6594 | 0.7040 | 0.7908 |
+| Linear SVM | 0.7257 | 0.7552 | 0.6594 | 0.7040 | 0.7908 |
 | Random Forest | 0.7256 | 0.7355 | 0.6956 | 0.7150 | 0.7886 |
 | KNN | 0.6919 | 0.6945 | 0.6739 | 0.6840 | 0.7418 |
 | Decision Tree | 0.6581 | 0.6595 | 0.6388 | 0.6490 | 0.7103 |
 
-## Final held-out test results
+### Saved held-out test metrics
 
-Logistic Regression was selected based on mean cross-validation accuracy, then evaluated on the held-out test set.
+The checked report records Logistic Regression as the selected model and the following test metrics on **13,719 held-out records**:
 
 | Metric | Value |
 |---|---:|
@@ -36,18 +64,64 @@ Logistic Regression was selected based on mean cross-validation accuracy, then e
 | F1-score | 0.7118 |
 | ROC-AUC | 0.7921 |
 
-The final test set contains 13,719 records. Detailed metrics are saved in [reports/final_test_metrics.csv](reports/final_test_metrics.csv) and the classification report is in [reports/classification_report.txt](reports/classification_report.txt). Cross-validation metrics are in [reports/cross_validation_results.csv](reports/cross_validation_results.csv).
+**Reproducibility note:** The saved cross-validation and final-test reports are existing project artifacts. The current notebook code in the repository uses a validation split for selection and then evaluates all candidates on the held-out test set. Run the notebook from start to finish to regenerate a fresh set of outputs; results may differ if the dataset or code changes.
 
-## Run in Google Colab
-1. Open `cardiovascular_disease_prediction.ipynb`.
-2. Upload the semicolon-separated `cardio.csv` when prompted.
-3. Choose **Runtime → Run all**.
-4. Download the generated model and reports from the Colab file pane, or save them to Google Drive.
+Detailed reports:
+- [Cross-validation results](reports/cross_validation_results.csv)
+- [Final test metrics](reports/final_test_metrics.csv)
+- [Classification report](reports/classification_report.txt)
 
-The notebook creates a model artifact and model-comparison CSV after successful training. The downloadable project bundle also contains a locally trained model artifact and plots.
+## Run locally
+
+Use Python 3.10 or newer.
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\\Scripts\\Activate.ps1
+python -m pip install -r requirements.txt
+jupyter notebook cardiovascular_disease_prediction.ipynb
+```
+
+macOS/Linux:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+jupyter notebook cardiovascular_disease_prediction.ipynb
+```
+
+Place the semicolon-separated dataset at `data/raw/cardio_train.csv`, or upload it when running in Google Colab. Run the notebook cells in order.
+
+## Outputs
+
+The notebook generates:
+- Exploratory data analysis plots and a correlation heatmap
+- A five-model comparison table
+- ROC curves and a confusion matrix
+- `cardiovascular_disease_model.joblib`
+- `model_comparison_results.csv`
+- `validation_model_selection.csv`
+
+Existing checked reports are retained in `reports/`.
 
 ## Limitations
-- Baseline models and a single held-out split; no hyperparameter search or external validation.
-- Dataset biases and measurement quality may affect performance.
-- The filtering rules are project-specific data-cleaning rules, not clinical thresholds.
-- These scores do not establish clinical utility.
+
+- The project uses baseline classifiers without broad hyperparameter optimisation.
+- A single train/test partition does not establish robustness across populations or data sources.
+- Class labels and coded variables have dataset-specific meanings.
+- Measurement quality, sampling, and preprocessing rules can affect results.
+- No external validation or clinical validation has been performed.
+- Performance metrics do not establish clinical utility, causation, or diagnostic reliability.
+
+## Tech stack
+
+Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Joblib, Jupyter Notebook.
+
+## Author
+
+Shashank — [GitHub](https://github.com/Shashank-ghub1102) · [LinkedIn](https://www.linkedin.com/in/shashank-r-b856b0336/)
