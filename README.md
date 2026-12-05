@@ -77,6 +77,9 @@ The notebook generates:
 - `cardiovascular_disease_model.joblib`
 - `model_comparison_results.csv`
 - `validation_model_selection.csv`
+- `selected_model_test_metrics.csv`
+- `classification_report.txt`
+- `confusion_matrix.csv` and `confusion_matrix.png`
 
 Existing checked reports are retained in `reports/`.
 
